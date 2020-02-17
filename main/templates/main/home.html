@@ -149,7 +149,7 @@
     return feat;
   }
   $(function(){
-    console.log('start me up')
+    // console.log('start me up')
   })
 
   function drawControls(mode){
@@ -172,16 +172,13 @@
             '<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC-BY-SA</a>, ' +
             'Imagery © <a href="https://www.mapbox.com/">Mapbox</a>',
       attrib_awmc = 'Tiles and Data &copy; 2013 <a href="http://www.awmc.unc.edu" target="_blank">AWMC</a>',
-      token_mb = 'REDACTED_MAPBOX_TOKEN_MB',
-      token_kg = 'REDACTED_MAPBOX_TOKEN_KG',
-      tokens_kg = 'REDACTED_MAPBOX_SECRET_TOKEN',
-      token_awmc = 'REDACTED_MAPBOX_TOKEN_KG2',
       mbtiles_url = 'https://api.tiles.mapbox.com/v4/{id}/{z}/{x}/{y}.png?access_token={token}';
-      // mbstyle_url = 'https://api.mapbox.com/styles/v1/{id}/tiles/256/{z}/{x}/{y}?access_token={token}';
-      mb_new = 'https://api.mapbox.com/styles/v1/kgeographer/ck6i6861h01as1inz2akfegyb/tiles/256/{z}/{x}/{y}@2x?access_token=REDACTED_MAPBOX_TOKEN_KG'
-    var awmc = L.tileLayer(mbtiles_url, {id:'isawnyu.map-knmctlkh', token:token_awmc, attribution:attrib_awmc});
-    var satellite  = L.tileLayer(mbtiles_url, {id:'mapbox.satellite', token:token_mb, attribution:attrib_mb});
-    var arrowsmith1810  = L.tileLayer(mb_new);
+      mb_awmc = 'REDACTED_MAPBOX_TOKEN_KG2',
+      mb_new = 'https://api.mapbox.com/styles/v1/kgeographer/ck6i6861h01as1inz2akfegyb/tiles/256/{z}/{x}/{y}@2x?access_token=REDACTED_MAPBOX_TOKEN_KG',
+      mb_token = 'REDACTED_MAPBOX_TOKEN_MB',
+      awmc = L.tileLayer(mbtiles_url, {id:'isawnyu.map-knmctlkh', token:mb_awmc, attribution:attrib_awmc}),
+      satellite  = L.tileLayer(mbtiles_url, {id:'mapbox.satellite', token:mb_token, attribution:attrib_mb}),
+      arrowsmith1810  = L.tileLayer(mb_new);
 
     // leaflet layers/markers
     drawnLayers = L.featureGroup().addTo(mappy)
@@ -216,7 +213,7 @@
     // feature properties 'name', 'type' added w/popup form
     mappy.on(L.Draw.Event.CREATED, function (event) {
       window.drawnlayer = event.layer;
-      console.log('drawnlayer',drawnlayer)
+      // console.log('drawnlayer',drawnlayer)
       drawnlayer.bindPopup(nameForm)
       drawnLayers.addLayer(drawnlayer);
       drawnLayers.addTo(mappy)
@@ -231,7 +228,7 @@
       // add name and type to geojson
       $("#popupform").submit(function(e){
         e.preventDefault();
-        console.log('last feature',findFeat(drawnlayer._leaflet_id));
+        // console.log('last feature',findFeat(drawnlayer._leaflet_id));
         var feat = findFeat(drawnlayer._leaflet_id)
         var name = $("#name_in").val();
         var type = $("#type_in").val();
@@ -258,7 +255,7 @@
       drawnFeatures = $.grep(drawnFeatures, function(el,idx){
         return el.properties.leaflet_id == drawnlayer._leaflet_id
       })
-      drawnItems.addTo(mappy)
+      drawnLayers.addTo(mappy)
       console.log('you deleted something')
     });
   }
