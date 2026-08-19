@@ -119,7 +119,10 @@
         '<div class="checkbox"><label><input type="checkbox" name="placetype" value="'+
           id+'"> '+label+'</label></div>')
     }
-    $('input[type=checkbox][name=placetype]')[0].checked='checked'
+    var placetypeBoxes = $('input[type=checkbox][name=placetype]')
+    if (placetypeBoxes.length) {
+      placetypeBoxes[0].checked='checked'
+    }
   }
   $(".btn").on('click',function(e){
     console.log('clicked this',$(this).data('format'))

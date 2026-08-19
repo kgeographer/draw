@@ -143,8 +143,25 @@ def main():
             )
             print(f"features inserted: {len(rows)}")
 
+            # project_placetype isn't in the bregel dump (no such table there),
+            # so the feature-type picker in the draw UI has nothing to show.
+            # Backfill project 3 (Bregel) from the placetypes actually used in
+            # its imported features; source_label defaults to the placetype's
+            # own term since the atlas's original source labels weren't captured.
+            dcur.execute(
+                """INSERT INTO project_placetype (project_id, aattype_id, source_label)
+                   SELECT DISTINCT 3, f.placetype::int, p.term
+                   FROM features f
+                   JOIN maps m ON m.id = f.map
+                   JOIN placetypes p ON p.aat_id = f.placetype::int
+                   WHERE m.project = 3
+                   ON CONFLICT DO NOTHING"""
+            )
+            print("project_placetype backfilled for project 3")
+
             # Resync sequences past the imported ids
-            for table in ('projects', 'names', 'placetypes', 'maps', 'features'):
+            for table in ('projects', 'names', 'placetypes', 'maps', 'features',
+                          'project_placetype'):
                 dcur.execute(
                     f"SELECT setval(pg_get_serial_sequence('{table}', 'id'), "
                     f"(SELECT COALESCE(MAX(id), 1) FROM {table}))"
