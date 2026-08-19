@@ -152,6 +152,11 @@ STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'main/static/'),
 ]
 
+# Local dev-only serving of georeferenced map tile pyramids (see whgdraw/urls.py).
+# tiles/<project label>/<map label>/<z>/<x>/<y>.png
+TILES_URL = '/tiles/'
+TILES_ROOT = os.path.join(BASE_DIR, 'tiles')
+
 try:
     from .local_settings import *
 except ImportError:

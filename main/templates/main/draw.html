@@ -286,7 +286,7 @@
   <!--opt={'proj':'bregel','map':'bregel32','extent':[39.4561, 28.7050, 103.3968, 60.4308],-->
         <!--'minzoom':4,'maxzoom':10,'zoom':4}-->
   function addLayer(opt){
-    url = `http://blog.whgazetteer.org/tiles/${opt.proj}/${opt.map}/{z}/{x}/{y}.png`;
+    url = `/tiles/${opt.proj}/${opt.map}/{z}/{x}/{y}.png`;
     layer = L.tileLayer(url,{'mapExtent':opt.extent,'minZoom':opt.minzoom,
       'maxZoom':opt.maxzoom, 'zoom':opt.zoom, 'pane':'tilelayers'});
     var extent = layer.options.mapExtent

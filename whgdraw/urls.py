@@ -30,7 +30,9 @@ urlpatterns = [
     
     
 ]
-# + static(settings.MEDIA_URL, document_root = settings.MEDIA_ROOT)
+
+if settings.DEBUG:
+    urlpatterns += static(settings.TILES_URL, document_root=settings.TILES_ROOT)
 
 
 #path('create_project/', views.ProjectCreateView.as_view(), name='project-create'),
