@@ -568,7 +568,7 @@
       success:function(result){
         // returning counts by type: total & this session
         // TODO: also 'Your total'?
-        if(result['errors']==['no map selected']) {
+        if(result['errors'][0]=='no map selected') {
           drawnlayer.removeFrom(mappy)
           alert('Please select a project and map before creating features')
           // cancel the draw to drop marker from cursor

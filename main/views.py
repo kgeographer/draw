@@ -321,7 +321,7 @@ def download_project(request, *args, **kwargs):
           "@id":"http://whgazetteer.org/api/places/"+projlabel+"/"+str(f.id),          
           "properties":{
             "src_id":f.id,
-            "title":f.name,
+            "title":f.title,
             'ccodes':ccodes
           }}
         # TODO: after whg accepts single geometries, refactor here
