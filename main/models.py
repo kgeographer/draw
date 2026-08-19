@@ -1,9 +1,9 @@
 from django.conf import settings
 from django.contrib.auth.models import User
 from django.contrib.gis.db import models as geo
-from django.contrib.postgres.fields import JSONField, ArrayField
+from django.contrib.postgres.fields import ArrayField
 from django.db import models
-from django.conf import settings
+from django.db.models import JSONField
 from django.shortcuts import get_object_or_404
 from main.choices import TEAMROLES
 

@@ -11,9 +11,18 @@ https://docs.djangoproject.com/en/3.0/ref/settings/
 """
 
 import os
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+load_dotenv(os.path.join(BASE_DIR, '.env'))
+
+# GeoDjango native libs (see .env)
+if os.environ.get('GDAL_LIBRARY_PATH'):
+    GDAL_LIBRARY_PATH = os.environ['GDAL_LIBRARY_PATH']
+if os.environ.get('GEOS_LIBRARY_PATH'):
+    GEOS_LIBRARY_PATH = os.environ['GEOS_LIBRARY_PATH']
 
 
 # Quick-start development settings - unsuitable for production
@@ -84,6 +93,9 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'whgdraw.wsgi.application'
 
+# Existing data (bregel schema) uses plain integer PKs; don't drift to BigAutoField.
+DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
+
 REST_FRAMEWORK = {
     'DEFAULT_RENDERER_CLASSES': (
         'rest_framework.renderers.JSONRenderer',
@@ -96,29 +108,6 @@ REST_FRAMEWORK = {
     'DEFAULT_PAGINATION_CLASS': 'rest_framework_datatables.pagination.DatatablesPageNumberPagination',
     'PAGE_SIZE': 15000,
 }
-
-# Database
-# https://docs.djangoproject.com/en/3.0/ref/settings/#databases
-
-#DATABASES = {
-    ## authentication, etc.
-    #'default': {
-        #'ENGINE': 'django.contrib.gis.db.backends.postgis',
-        #'NAME': 'whgdraw',
-        #'USER':'',
-        #'PASSWORD':'',
-        #'HOST':'localhost',
-        #'PORT':'5432',
-    #}
-#}
-
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.sqlite3',
-#         'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
-#     }
-# }
-
 
 # Password validation
 # https://docs.djangoproject.com/en/3.0/ref/settings/#auth-password-validators
@@ -167,3 +156,20 @@ try:
     from .local_settings import *
 except ImportError:
     pass
+
+# Database
+# https://docs.djangoproject.com/en/5.2/ref/settings/#databases
+# Connection params come from .env (PGHOST/PGPORT/PGDATABASE/PGUSER/PGPASSWORD),
+# matching the db_connect() convention used elsewhere. Placed after the
+# local_settings import so it always wins over anything defined there.
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.contrib.gis.db.backends.postgis',
+        'NAME': os.environ.get('PGDATABASE', 'cpdraw'),
+        'USER': os.environ.get('PGUSER', ''),
+        'PASSWORD': os.environ.get('PGPASSWORD', ''),
+        'HOST': os.environ.get('PGHOST', 'localhost'),
+        'PORT': os.environ.get('PGPORT', '5432'),
+    }
+}
