@@ -28,7 +28,6 @@ DST_DSN = (
 OWNER_USERNAME = 'karlg'
 
 PROJECTS = [
-    (1, 'arrowsmith', 'Arrowsmith (1810)'),
     (3, 'bregel', 'Bregel Atlas of Central Asia'),
 ]
 
@@ -93,12 +92,13 @@ def main():
             )
             print(f"placetypes inserted: {len(rows)}")
 
-            # Maps (owner remapped to karlg; everything else preserved)
+            # Maps (owner remapped to karlg; everything else preserved; only the
+            # Bregel project - the Arrowsmith pilot project has no data worth keeping)
             with src.cursor() as scur:
                 scur.execute(
                     "SELECT id, title, label, cite_uri, cite_text, project, create_date, "
                     'bounds, maxzoom, minzoom, tiles, year_pub, "when", when_constant '
-                    "FROM bregel.maps ORDER BY id"
+                    "FROM bregel.maps WHERE project = 3 ORDER BY id"
                 )
                 rows = scur.fetchall()
             params = [
