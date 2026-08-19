@@ -369,7 +369,8 @@
           if (f.properties.map_id != mapid){
             others.push(identifier)
           }
-          if (f.geometry.type == 'LineString' && f.properties.map_id != mapid){
+          // TODO: rename as notpoints?
+          if (f.geometry.type != 'Point' && f.properties.map_id != mapid){
             lines.push(identifier)
           }
           idToFeature[identifier] = layer
@@ -532,7 +533,7 @@
           <!--// cancel the draw to drop marker from cursor-->
           <!--$(".leaflet-draw-actions a")[0].click()-->
         <!--}-->
-        <!--console.log('updateFeature() result:',result)-->
+        console.log('updateFeature() result:',result)
       }
     })
   }
@@ -567,7 +568,7 @@
       success:function(result){
         // returning counts by type: total & this session
         // TODO: also 'Your total'?
-        if(result['errors'][0]=='no map selected') {
+        if(result['errors']==['no map selected']) {
           drawnlayer.removeFrom(mappy)
           alert('Please select a project and map before creating features')
           // cancel the draw to drop marker from cursor
