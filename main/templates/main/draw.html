@@ -436,8 +436,8 @@
             'Imagery © <a href="https://www.mapbox.com/">Mapbox</a>',
       attrib_awmc = 'Tiles and Data &copy; 2013 <a href="http://www.awmc.unc.edu" target="_blank">AWMC</a>',
       // mapbox
-      token_mb = 'REDACTED_MAPBOX_TOKEN_MB',
-      token_kg = 'REDACTED_MAPBOX_TOKEN_KG',
+      token_mb = '{{ mapbox_token_mb|escapejs }}',
+      token_kg = '{{ mapbox_token_kg|escapejs }}',
       mbtiles_url = 'https://api.tiles.mapbox.com/v4/{id}/{z}/{x}/{y}.png?access_token={token}',
       mbstyle_url = 'https://api.mapbox.com/styles/v1/{id}/tiles/256/{z}/{x}/{y}?access_token={token}';
 

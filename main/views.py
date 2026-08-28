@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -19,7 +20,11 @@ class DrawView(LoginRequiredMixin, View):
   #template_name = 'main/draw.html'
 
   def get(self, request, *args, **kwargs):
-    context = {'projid': self.kwargs['projid']}
+    context = {
+      'projid': self.kwargs['projid'],
+      'mapbox_token_mb': settings.MAPBOX_TOKEN_MB,
+      'mapbox_token_kg': settings.MAPBOX_TOKEN_KG,
+    }
     return render(request, 'main/draw.html', context)
 
   # kwargs = {'projid':<n>}
