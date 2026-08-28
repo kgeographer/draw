@@ -70,6 +70,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -157,6 +158,15 @@ STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'whgdraw/static/'),
     os.path.join(BASE_DIR, 'main/static/'),
 ]
+
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
+    },
+}
 
 # Local dev-only serving of georeferenced map tile pyramids (see whgdraw/urls.py).
 # tiles/<project label>/<map label>/<z>/<x>/<y>.png

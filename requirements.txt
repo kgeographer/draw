@@ -1,6 +1,7 @@
 Django==5.2.*
 psycopg[binary]==3.3.*
 python-dotenv==1.2.*
+whitenoise==6.11.*
 
 django-leaflet==0.34.*
 django-geojson==4.2.*
