@@ -34,7 +34,8 @@ MAPBOX_TOKEN_KG = ''
 # See https://docs.djangoproject.com/en/3.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'REDACTED_DJANGO_SECRET_KEY'
+# Real value lives in local_settings.py (gitignored), which overrides this.
+SECRET_KEY = 'insecure-dev-key-set-a-real-one-in-local-settings-py'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
